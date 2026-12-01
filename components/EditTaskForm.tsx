@@ -85,7 +85,6 @@ export default function EditTaskForm(task:EditTaskFormProps){
           </label>
           <input
             type="date"
-            value={task.dueDate}
             defaultValue={task.dueDate}
             name="due_date"
             id="due_date"
