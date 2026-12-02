@@ -1,6 +1,9 @@
 "use client"
 import Link from "next/link";
 import { deleteTask } from "@/lib/actions";
+import { useState } from "react";
+import  Modal from "@/components/Modal";
+
 
 type TaskCardProps = {
     _id: string,
@@ -12,9 +15,11 @@ type TaskCardProps = {
 }
 
 export default function TaskCard(task: TaskCardProps){
+    const [deleteModalOpen, setDeleteModalOpen] = useState(false);
+    
+
     return (
-    <div className="my-1 w-full h-full rounded-lg bg-white border-secondary/50 border-1 border-t-20 border-t-secondary flex justify-between">
-        
+    <div className="my-1 w-full h-full rounded-lg bg-white border border-secondary/50 border-t-20 border-t-secondary flex justify-between">
         <section className="basis-xl p-5 flex flex-col gap-2">
             <p>{task.description}</p>
             <h2 className="font-semibold text-2xl">Status:</h2>
@@ -27,12 +32,32 @@ export default function TaskCard(task: TaskCardProps){
             <Link href={`/tasks/${task._id}/edit`} className="bg-operation text-white py-2 px-4 rounded hover:bg-operation/80">
                 Edit Task
             </Link>
-            <form action={deleteTask.bind(null, task._id)} className="mt-2 bg" >
-                <button type="submit" className="bg-danger text-white py-2 px-4 rounded hover:bg-danger/80">
+            <div className="mt-2" >
+                <button type="button" onClick={() => setDeleteModalOpen(true)} className="bg-danger text-white py-2 px-4 rounded hover:bg-danger/80">
                     Delete Task
                 </button>
-            </form>
+
+                <Modal open={deleteModalOpen} onClose={() => setDeleteModalOpen(false)}>
+                    <h2 className="text-xl font-semibold">Are you sure you want to delete this task?</h2>
+                    <form action={deleteTask.bind(null, task._id)}  className="flex justify-between items-center my-2 text-white gap-4">
+                        
+                        <button type="submit" className="bg-danger hover:bg-danger-darkened rounded-md p-4">
+                            Yes
+                        </button>
+
+                        <button type="button" onClick={() => setDeleteModalOpen(false)} className="bg-secondary hover:bg-secondary-darkened rounded-md p-4">
+                            No
+                        </button>
+                    </form>
+
+                </Modal>
+
+            </div>
         </aside>
+
+        
+
+
     </div>
     )
 }

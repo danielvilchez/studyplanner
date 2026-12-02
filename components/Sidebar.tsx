@@ -12,7 +12,7 @@ export default function Sidebar() {
   ];
 
   return (
-    <aside className="hidden md:flex w-64 bg-white border-r border-gray-200 h-full flex-col shrink-0">
+    <aside className="hidden md:flex w-64 bg-white border-r border-gray-200 flex-col shrink-0">
       <nav className="flex flex-col p-4 space-y-2">
         {links.map((link) => {
           const isActive = pathname === link.href;

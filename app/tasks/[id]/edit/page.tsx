@@ -1,12 +1,16 @@
 import EditTaskForm from '@/components/EditTaskForm';
 import { getTaskById } from '@/models/Task';
-import { connection } from 'next/server'
+import { connection } from 'next/server';
+import { auth } from "@clerk/nextjs/server";
+import { Suspense } from 'react';
+import Link from 'next/link';
+import { notFound, redirect } from "next/navigation";
 
 type TaskPageProps  = {
   params: Promise<{ id: string }>;
 };
 
-import { Suspense } from 'react';
+
 
 async function EditTaskDisplay({ params }: TaskPageProps){
     const {id} = await params;
@@ -16,12 +20,24 @@ async function EditTaskDisplay({ params }: TaskPageProps){
     const task = await getTaskById(id);
 
     if(!task){
+        notFound();
+    }
+
+    const { userId } = await auth();
+    
+    if (!userId) {
+            redirect("/sign-in")
+        }
+    
+    if(task.userId != userId){
         return(
-            <div className="max-w-4xl mx-auto">
-                <h1 className="text-4xl text-primary">Task Not Found</h1>
-            </div>
+        <div className="max-w-4xl mx-auto flex flex-col justify-center gap-4 text-center py-10">
+            <h1 className="text-4xl text-danger">You do not have permission to edit that task</h1>
+            <Link href="/" className='p-4 bg-secondary text-white font-semibold text-lg rounded-md shadow-md shadow-gray-600 transition-colors hover:bg-primary'>Go Home?</Link>
+        </div>
         )
     }
+
 
     const taskForClient = {
     _id: task._id.toString(),
@@ -34,7 +50,7 @@ async function EditTaskDisplay({ params }: TaskPageProps){
 
     return(
         <div className="max-w-4xl mx-auto">
-            <h1 className="text-4xl text-primary">Edit Task: {taskForClient.title}</h1>
+            <h1 className="text-4xl text-primary">Edit Task:</h1>
             <EditTaskForm {...taskForClient}/>
         </div>
     )

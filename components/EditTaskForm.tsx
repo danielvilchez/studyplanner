@@ -25,12 +25,6 @@ export default function EditTaskForm(task:EditTaskFormProps){
       id="id"
       ></input>
 
-      <input
-      type="hidden"
-      value={task.userId}
-      name="user_id"
-      id="user_id"
-      ></input>
       
       <div className="space-y-4">
         {/* Title (Required) */}
@@ -43,7 +37,7 @@ export default function EditTaskForm(task:EditTaskFormProps){
             name="title"
             id="title"
             defaultValue={task.title}
-            className="w-full border border-gray-300 rounded-lg p-2 text-gray-900 bg-white focus:ring-2 focus:ring-[#3083DC] focus:outline-none"
+            className="w-full border border-gray-300 rounded-lg p-2 text-gray-900 bg-white focus:ring-2 focus:ring-secondary focus:outline-none"
             placeholder="e.g., Read Chapter 4"
             />
         </div>
@@ -57,7 +51,7 @@ export default function EditTaskForm(task:EditTaskFormProps){
             name="description"
             id="description"
             defaultValue={task.description}
-            className="w-full border border-gray-300 rounded-lg p-2 text-gray-900 bg-white focus:ring-2 focus:ring-[#3083DC] focus:outline-none"
+            className="w-full border border-gray-300 rounded-lg p-2 text-gray-900 bg-white focus:ring-2 focus:ring-secondary focus:outline-none"
             rows={3}
             placeholder="Add some details..."
             />
@@ -69,7 +63,7 @@ export default function EditTaskForm(task:EditTaskFormProps){
             </label>
             <select
                 defaultValue={task.status == 'Completed' ? 'Completed' : 'Pending'}
-                className="w-full border border-gray-300 rounded-lg p-2 text-gray-900 bg-white focus:ring-2 focus:ring-[#3083DC] focus:outline-none"
+                className="w-full border border-gray-300 rounded-lg p-2 text-gray-900 bg-white focus:ring-2 focus:ring-secondary focus:outline-none"
                 name="status"
                 id="status"
               >
@@ -88,7 +82,7 @@ export default function EditTaskForm(task:EditTaskFormProps){
             defaultValue={task.dueDate}
             name="due_date"
             id="due_date"
-            className="w-full border border-gray-300 rounded-lg p-2 text-gray-900 bg-white focus:ring-2 focus:ring-[#3083DC] focus:outline-none"
+            className="w-full border border-gray-300 rounded-lg p-2 text-gray-900 bg-white focus:ring-2 focus:ring-secondary focus:outline-none"
             />
         </div>
 
@@ -98,7 +92,7 @@ export default function EditTaskForm(task:EditTaskFormProps){
           name="submit"
           id="submit"
           
-          className="w-full bg-[#4E4187] hover:bg-[#3b3170] text-white font-bold py-3 rounded-lg transition-colors disabled:opacity-50"
+          className="w-full bg-primary hover:bg-primary-darkened text-white font-bold py-3 rounded-lg transition-colors disabled:opacity-50"
         >
           Submit
         </button>

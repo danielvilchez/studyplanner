@@ -18,8 +18,9 @@ const Task = mongoose.models.Task || mongoose.model<ITask>('Task', TaskSchema);
 
 export default Task;
 
-export async function getAllTasks(): Promise<ITask[]> {
-  return Task.find({});
+export async function getAllTasks(userId: string): Promise<ITask[]> {
+
+  return Task.find({userId: userId});
 }
 
 export async function getTaskById(id: string): Promise<ITask | null> {

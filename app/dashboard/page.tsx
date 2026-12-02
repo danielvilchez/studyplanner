@@ -5,12 +5,22 @@ import Task from '@/models/Task';
 import DashboardSummary from '@/components/DashboardSummary';
 import DeadlineDisplay from '@/components/DeadlineDisplay';
 import { ITask } from '@/lib/typesAndInterfaces';
+import { auth } from "@clerk/nextjs/server";
 
 // 1. Move all the logic into an async component
 async function DashboardContent() {
   await connection();
   await dbConnect();
-  const tasks = await Task.find({}).lean();
+  const { userId } = await auth();
+  
+  if (!userId) {
+    return(
+      <div className="space-y-8">
+        <h1 className='font-bold text-xl text-primary mb-4 border-b pb-2'>Sign in to view your dashboard</h1>
+      </div>
+    )
+  }
+  const tasks = await Task.find({userId: userId}).lean();
 
   const pendingCount = tasks.filter((t: ITask) => t.status === 'Pending').length;
   const completedCount = tasks.filter((t: ITask) => t.status === 'Completed').length;
@@ -43,7 +53,7 @@ async function DashboardContent() {
                 <div>
                   <h4 className="font-semibold text-gray-900">{task.title}</h4>
                   <span className={`text-xs font-bold px-2 py-1 rounded-full ${
-                    task.status === "Completed" ? 'bg-[#7DDE92]/20 text-[#2E8B57]' : 'bg-secondary/20 text-secondary'
+                    task.status === "Completed" ? 'bg-success/20 text-success-emphasized' : 'bg-secondary/20 text-secondary'
                   }`}>
                     {task.status}
                   </span>

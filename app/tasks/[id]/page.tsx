@@ -1,9 +1,11 @@
-
+import Link from 'next/link';
 import TaskCard from "@/components/TaskCard";
 import { getTaskById } from "@/models/Task";
 import { Suspense } from "react";
-
+import { auth } from "@clerk/nextjs/server";
 import { connection } from 'next/server'
+import { notFound, redirect } from "next/navigation";
+
 
 type TaskPageProps  = {
   params: Promise<{ id: string }>;
@@ -11,16 +13,28 @@ type TaskPageProps  = {
 
 async function TaskDisplay({ params }: TaskPageProps){
     const {id} = await params;
-    //await dbConnect();
+    const { userId } = await auth();
+    
+    if (!userId) {
+        redirect("/sign-in")
+    }
+    
     await connection();
-    //replace this with database query
+    
+
     const task = await getTaskById(id);
 
+
     if(!task){
+        notFound();
+    }
+
+    if(task.userId != userId){
         return(
-            <div className="max-w-4xl mx-auto">
-                <h1 className="text-4xl text-primary">Task Not Found</h1>
-            </div>
+        <div className="max-w-4xl mx-auto flex flex-col justify-center gap-4 text-center py-10">
+            <h1 className="text-4xl text-danger">You do not have permission to edit that task</h1>
+            <Link href="/" className='p-4 bg-secondary text-white font-semibold text-lg rounded-md shadow-md shadow-gray-600 transition-colors hover:bg-primary'>Go Home?</Link>
+        </div>
         )
     }
 
@@ -44,10 +58,14 @@ async function TaskDisplay({ params }: TaskPageProps){
 
 export default function TaskPage({ params }: TaskPageProps){
     
-    return (
+    
+
+    return (<div >
         <Suspense fallback={<div className="max-w-4xl mx-auto"><p>Plese wait...</p></div>}>
             <TaskDisplay params={params}/>
         </Suspense>
+        </div>
+        
     )
     
 }

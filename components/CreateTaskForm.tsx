@@ -3,17 +3,30 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 
+import { useUser } from '@clerk/nextjs';
+
 export default function CreateTaskForm() {
-    const router = useRouter();
+
+  const { isLoaded, isSignedIn, user } = useUser();
+  const router = useRouter();
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [dueDate, setDueDate] = useState('');
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  if (!isLoaded) return <p>Loading...</p>;
+  if (!isSignedIn) return <p>Please sign in to create a task.</p>;
+
+  //cast user id to string object to hold for when we submit the form
+  
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+
+    const userId = user.id;
+    console.log(userId);
 
     // Validate required fields (title is required per spec)
     if (!title.trim()) {
@@ -21,10 +34,12 @@ export default function CreateTaskForm() {
       return;
     }
 
+
     setIsSubmitting(true);
 
     try {
       // Send to our API route
+      
       const res = await fetch('/api/tasks', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -33,6 +48,7 @@ export default function CreateTaskForm() {
           description,
           dueDate: dueDate || null,
           status: 'Pending', // Default status
+          userId: userId
         }),
       });
 
@@ -54,7 +70,7 @@ export default function CreateTaskForm() {
 
   return (
     <form onSubmit={handleSubmit} className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 max-w-xl mx-auto">
-      <h2 className="text-2xl font-bold text-[#4E4187] mb-6">Create New Task</h2>
+      <h2 className="text-2xl font-bold text-primary mb-6">Create New Task</h2>
 
       {/* Error Feedback */}
       {error && (
@@ -73,7 +89,7 @@ export default function CreateTaskForm() {
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="w-full border border-gray-300 rounded-lg p-2 text-gray-900 bg-white focus:ring-2 focus:ring-[#3083DC] focus:outline-none"
+            className="w-full border border-gray-300 rounded-lg p-2 text-gray-900 bg-white focus:ring-2 focus:ring-secondary focus:outline-none"
             placeholder="e.g., Read Chapter 4"
             />
         </div>
@@ -86,7 +102,7 @@ export default function CreateTaskForm() {
           <textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="w-full border border-gray-300 rounded-lg p-2 text-gray-900 bg-white focus:ring-2 focus:ring-[#3083DC] focus:outline-none"
+            className="w-full border border-gray-300 rounded-lg p-2 text-gray-900 bg-white focus:ring-2 focus:ring-secondary focus:outline-none"
             rows={3}
             placeholder="Add some details..."
             />
@@ -101,7 +117,7 @@ export default function CreateTaskForm() {
             type="date"
             value={dueDate}
             onChange={(e) => setDueDate(e.target.value)}
-            className="w-full border border-gray-300 rounded-lg p-2 text-gray-900 bg-white focus:ring-2 focus:ring-[#3083DC] focus:outline-none"
+            className="w-full border border-gray-300 rounded-lg p-2 text-gray-900 bg-white focus:ring-2 focus:ring-secondary focus:outline-none"
             />
         </div>
 
@@ -109,7 +125,7 @@ export default function CreateTaskForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full bg-[#4E4187] hover:bg-[#3b3170] text-white font-bold py-3 rounded-lg transition-colors disabled:opacity-50"
+          className="w-full bg-primary hover:bg-primary-darkened text-white font-bold py-3 rounded-lg transition-colors disabled:opacity-50"
         >
           {isSubmitting ? 'Creating...' : 'Create Task'}
         </button>

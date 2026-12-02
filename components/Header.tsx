@@ -55,7 +55,7 @@ export default function Header() {
                   className={`px-4 py-3 font-medium transition-colors ${
                     isActive
                       ? 'bg-primary text-white' 
-                      : 'text-gray-800 hover:bg-[#F8FFE5] hover:text-[#3083DC]' 
+                      : 'text-gray-800 hover:bg-background hover:text-[#3083DC]' 
                   }`}
                 >
                   {link.name}
@@ -73,13 +73,13 @@ export default function Header() {
           <>
             <button
               onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-              className="flex items-center gap-2 hover:bg-[#3b3170] p-2 rounded-lg transition-colors focus:outline-none"
+              className="flex items-center gap-2 hover:bg-primary-darkened p-2 rounded-lg transition-colors focus:outline-none"
             >
               <span className="text-sm font-medium hidden sm:inline">
                 {userName}
               </span>
 
-              <div className="w-8 h-8 bg-[#2EBFA5] rounded-full border-2 border-white flex items-center justify-center text-sm font-bold">
+              <div className="w-8 h-8 bg-accent rounded-full border-2 border-white flex items-center justify-center text-sm font-bold">
                 {initials}
               </div>
             </button>
@@ -108,14 +108,14 @@ export default function Header() {
           <div className="flex items-center gap-3">
             <Link
               href="/sign-in"
-              className="text-sm font-medium hover:text-[#7DDE92] transition-colors"
+              className="text-sm font-medium hover:text-success transition-colors"
             >
               Sign In
             </Link>
 
             <Link
               href="/sign-up"
-              className="bg-[#2EBFA5] text-white px-3 py-2 rounded-lg text-sm font-medium hover:bg-[#269e89] transition-colors"
+              className="bg-accent text-white px-3 py-2 rounded-lg text-sm font-medium hover:bg-[#269e89] transition-colors"
             >
               Sign Up
             </Link>

@@ -37,7 +37,7 @@ export default function RootLayout({
         lang="en"
         className={`${inter.variable} ${alfaSlabOne.variable} h-full antialiased`}
       >
-        <body className="min-h-full flex flex-col bg-[#F8FFE5] text-gray-900">
+        <body className="min-h-full flex flex-col bg-background text-gray-900 h-dvh">
           <Suspense fallback={<div className="p-4">Loading...</div>}>
             <Header />
           </Suspense>
@@ -47,8 +47,8 @@ export default function RootLayout({
               <Sidebar />
             </Suspense>
 
-            <div className="flex-1 flex flex-col overflow-hidden">
-              <main className="flex-1 overflow-y-auto p-4 md:p-6 bg-[#F8FFE5]">
+            <div className="flex-1 flex flex-col overflow-hidden" id="modal-root">
+              <main className="flex-1 overflow-y-auto p-4 md:p-6 bg-background">
                 <Suspense fallback={<div className="p-4">Loading...</div>}>
                   {children}
                 </Suspense>
@@ -56,6 +56,7 @@ export default function RootLayout({
               <Footer />
             </div>
           </div>
+          
         </body>
       </html>
     </ClerkProvider>

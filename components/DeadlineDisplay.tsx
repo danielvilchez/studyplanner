@@ -19,7 +19,7 @@ export default function DeadlineDisplay({ tasks }: { tasks: Task[] }) {
             <p className="text-sm text-gray-800">{task.description}</p>
           </div>
           <div className="text-right">
-            <span className="text-sm font-semibold text-[#4E4187]">
+            <span className="text-sm font-semibold text-primary">
               Due: {new Date(task.dueDate!).toLocaleDateString()}
             </span>
           </div>
