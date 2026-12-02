@@ -82,3 +82,18 @@ export default function DashboardPage() {
     </div>
   );
 }
+
+export default function DashboardPage() {
+  return (
+    <div className="max-w-5xl mx-auto space-y-8">
+      <div>
+        <h2 className="font-sans font-bold text-3xl text-[#4E4187]">Dashboard</h2>
+        <p className="text-gray-800 mt-2">Welcome back! Here is an overview of your academic workload.</p>
+      </div>
+
+      <Suspense fallback={<div className="animate-pulse h-40 bg-gray-200 rounded-xl"></div>}>
+        <DashboardContent />
+      </Suspense>
+    </div>
+  );
+}
