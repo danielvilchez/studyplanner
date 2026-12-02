@@ -1,19 +1,28 @@
-import mongoose, { Schema, Document } from 'mongoose';
+import mongoose, { Schema} from 'mongoose';
 
-export interface ITask extends Document {
-  title: string;
-  description?: string;
-  dueDate?: Date;
-  status: 'Pending' | 'Completed';
-  userId: string;
-}
+import { ITask } from '@/lib/typesAndInterfaces';
 
 const TaskSchema = new Schema<ITask>({
-  title: { type: String, required: true },
-  description: { type: String, required: false },
-  dueDate: { type: Date, required: false },
-  status: { type: String, enum: ['Pending', 'Completed'], default: 'Pending' },
+  title: { type: String, required: true, trim: true, maxLength: 80 },
+  description: { type: String, trim: true, maxLength: 300 },
+  dueDate: { type: Date, default: Date.now },
+  status: {
+    type: String,
+    enum: ['Pending', 'Completed'],
+    default: 'Pending',
+  },
   userId: { type: String, required: true },
 }, { timestamps: true });
 
-export default mongoose.models.Task || mongoose.model<ITask>('Task', TaskSchema);
+const Task = mongoose.models.Task || mongoose.model<ITask>('Task', TaskSchema);
+
+export default Task;
+
+export async function getAllTasks(userId: string): Promise<ITask[]> {
+
+  return Task.find({userId: userId});
+}
+
+export async function getTaskById(id: string): Promise<ITask | null> {
+  return Task.findById(id);
+}
