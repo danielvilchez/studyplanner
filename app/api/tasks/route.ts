@@ -6,6 +6,13 @@ import { auth } from "@clerk/nextjs/server";
 export async function POST(request: Request) {
   try {
     await dbConnect();
+
+    const { userId } = await auth();
+
+    if (!userId) {
+      return NextResponse.json({ error: 'Missing User Id' }, { status: 400 });
+    }
+
     const body = await request.json();
     
     if (!body.title) {
@@ -17,7 +24,7 @@ export async function POST(request: Request) {
       description: body.description,
       dueDate: body.dueDate ? new Date(body.dueDate) : undefined,
       status: 'Pending',
-      userId: body.userId 
+      userId: userId
     });
 
     return NextResponse.json(newTask, { status: 201 });
