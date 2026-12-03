@@ -75,6 +75,17 @@ StudyPlanner is a web application designed to help university students organize 
 
 6. Open http://localhost:3000 in your browser.
 
+### Available Commands
+
+Run the following commands from the project directory:
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Starts the development server. |
+| `npm run build` | Builds the application for production. |
+| `npm start` | Starts the production server. |
+| `npm run lint` | Checks the code for linting issues. |
+
 ## Deployment
 
 The application is designed to be deployed using Vercel.
