@@ -23,9 +23,9 @@ export default async function SubjectPage({
         return <p>Please sign in to view this subject.</p>;
     }
 
-    const subject = await getSubjectById(id);
+    const subject = await getSubjectById(id, userId);
 
-    if (!subject || subject.userId !== userId) {
+    if (!subject) {
         notFound();
     }
 

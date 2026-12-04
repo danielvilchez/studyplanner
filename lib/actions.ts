@@ -7,64 +7,53 @@ import { notFound, redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { auth } from "@clerk/nextjs/server";
 
-
-
 export async function editTask(formData: FormData) {
-
     const taskId = formData.get("id");
     const { userId } = await auth();
 
     try {
-
-
         if (!userId) {
             throw new Error("No user ID for authentication");
         }
 
-
-
-        if (!taskId) {
+        if (!taskId || typeof taskId !== "string") {
             throw new Error("Missing or Invalid id");
         }
 
-        const task = await getTaskById(taskId.toString());
+        const task = await getTaskById(taskId);
 
         if (!task) {
             notFound();
         }
 
-        if (task.userId != userId) {
-            throw new Error("You are not Authorized to delete that task");
+        if (task.userId !== userId) {
+            throw new Error("You are not authorized to edit this task");
         }
 
-        const editedTask = new Task({
-            id: taskId,
-            title: formData.get("title"),
-            description: formData.get("description") ?? "",
-            dueDate: formData.get("due_date") ?? Date.now,
-            status: formData.get("status"),
-            userId: task.userId
-        });
+        // Update the existing task instead of creating a new document.
+        task.title = formData.get("title")?.toString() ?? "";
+        task.description = formData.get("description")?.toString() ?? "";
+        task.dueDate = formData.get("due_date")
+            ? new Date(formData.get("due_date")!.toString())
+            : new Date();
+        const status = formData.get("status")?.toString();
 
-        await editedTask.validate();
-        task.title = editedTask.title;
-        task.description = editedTask.description;
-        task.dueDate = new Date(editedTask.dueDate);
-        task.status = editedTask.status;
+        if (status !== "Pending" && status !== "Completed") {
+            throw new Error("Invalid task status");
+        }
+
+        task.status = status;
 
         await task.save();
 
-
     } catch (error) {
         console.error(error);
-        throw new Error(`Failed to edit task ${error}`);
+        throw new Error(`Failed to edit task: ${error}`);
     }
 
     revalidatePath("/tasks");
     redirect(`/tasks/${taskId}`);
-
 }
-
 
 export async function deleteTask(id: Types.ObjectId | string) {
 
@@ -100,14 +89,10 @@ export async function deleteSubject(id: Types.ObjectId | string) {
             throw new Error("No user ID for authentication");
         }
 
-        const subject = await getSubjectById(id.toString());
+        const subject = await getSubjectById(id.toString(), userId);
 
         if (!subject) {
             notFound();
-        }
-
-        if (subject.userId !== userId) {
-            throw new Error("You are not authorized to delete this subject");
         }
 
         await Subject.findOneAndDelete({ _id: id });

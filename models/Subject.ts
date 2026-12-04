@@ -20,6 +20,9 @@ export async function getAllSubjects(userId: string): Promise<ISubject[]> {
     return Subject.find({ userId: userId });
 }
 
-export async function getSubjectById(id: string): Promise<ISubject | null> {
-    return Subject.findById(id);
+export async function getSubjectById(
+    id: string,
+    userId: string
+): Promise<ISubject | null> {
+    return Subject.findOne({ _id: id, userId });
 }
