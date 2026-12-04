@@ -31,9 +31,9 @@ async function TaskDisplay({ params }: TaskPageProps){
 
     if(task.userId != userId){
         return(
-        <div className="max-w-4xl mx-auto flex flex-col justify-center gap-4 text-center py-10">
-            <h1 className="text-4xl text-danger">You do not have permission to edit that task</h1>
-            <Link href="/" className='p-4 bg-secondary text-white font-semibold text-lg rounded-md shadow-md shadow-gray-600 transition-colors hover:bg-primary'>Go Home?</Link>
+        <div className="max-w-4xl mx-auto flex flex-col justify-center gap-4 text-center py-10 ">
+            <h1 className="text-4xl text-danger">You do not have permission to view that task</h1>
+            <Link href="/" className='p-4 bg-secondary-darkened text-white text-xl font-semibold text-lg rounded-md shadow-md shadow-gray-600 transition-colors hover:bg-primary'>Go Home?</Link>
         </div>
         )
     }
@@ -49,7 +49,7 @@ async function TaskDisplay({ params }: TaskPageProps){
 
     return(
         <div className="max-w-4xl mx-auto">
-            <h1 className="text-4xl text-primary">{taskForClient.title}</h1>
+            <h1 className="text-4xl text-primary dark:text-foreground">{taskForClient.title}</h1>
             <TaskCard {...taskForClient}/>
         </div>
     )

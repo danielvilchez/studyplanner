@@ -14,7 +14,7 @@ export default function Header() {
   const { signOut } = useClerk();
 
   const links = [
-    { name: 'Dashboard', href: '/dashboard' },
+    { name: 'Dashboard', href: '/' },
     { name: 'My Tasks', href: '/tasks' },
   ];
 
@@ -37,10 +37,12 @@ export default function Header() {
         >
           ☰
         </button>
-
-        <h1 className="font-sans font-bold text-2xl tracking-wide">
+        <Link href="/">
+          <h1 className="font-sans font-bold text-2xl tracking-wide">
           StudyPlanner
         </h1>
+        </Link>
+        
 
         {isMobileMenuOpen && (
           <div className="absolute top-full left-0 mt-4 w-48 bg-white text-gray-800 rounded-lg shadow-xl border border-gray-200 py-2 md:hidden flex flex-col z-40">
@@ -79,7 +81,7 @@ export default function Header() {
                 {userName}
               </span>
 
-              <div className="w-8 h-8 bg-accent rounded-full border-2 border-white flex items-center justify-center text-sm font-bold">
+              <div className="w-8 h-8 bg-accent-darkened rounded-full border-2 border-white flex items-center justify-center text-sm font-bold text-background dark:text-foreground">
                 {initials}
               </div>
             </button>

@@ -26,7 +26,6 @@ export default function CreateTaskForm() {
     setError('');
 
     const userId = user.id;
-    console.log(userId);
 
     // Validate required fields (title is required per spec)
     if (!title.trim()) {
@@ -74,7 +73,7 @@ export default function CreateTaskForm() {
 
       {/* Error Feedback */}
       {error && (
-        <div className="bg-red-50 text-red-600 p-3 rounded-lg mb-4 text-sm font-medium">
+        <div className="bg-red-50 text-red-800 p-3 rounded-lg mb-4 text-sm font-medium">
           {error}
         </div>
       )}
@@ -83,7 +82,7 @@ export default function CreateTaskForm() {
         {/* Title (Required) */}
         <div>
           <label className="block text-sm font-medium text-gray-800 mb-1">
-            Title <span className="text-red-500">*</span>
+            Title <span className="text-red-800">*</span>
           </label>
           <input
             type="text"
@@ -91,6 +90,9 @@ export default function CreateTaskForm() {
             onChange={(e) => setTitle(e.target.value)}
             className="w-full border border-gray-300 rounded-lg p-2 text-gray-900 bg-white focus:ring-2 focus:ring-secondary focus:outline-none"
             placeholder="e.g., Read Chapter 4"
+            minLength={5}
+            maxLength={80}
+            required
             />
         </div>
 
@@ -104,6 +106,7 @@ export default function CreateTaskForm() {
             onChange={(e) => setDescription(e.target.value)}
             className="w-full border border-gray-300 rounded-lg p-2 text-gray-900 bg-white focus:ring-2 focus:ring-secondary focus:outline-none"
             rows={3}
+            maxLength={300}
             placeholder="Add some details..."
             />
         </div>
