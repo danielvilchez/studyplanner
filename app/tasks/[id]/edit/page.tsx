@@ -31,9 +31,9 @@ async function EditTaskDisplay({ params }: TaskPageProps){
     
     if(task.userId != userId){
         return(
-        <div className="max-w-4xl mx-auto flex flex-col justify-center gap-4 text-center py-10">
+        <div className="max-w-4xl mx-auto flex flex-col justify-center gap-4 text-center py-10 ">
             <h1 className="text-4xl text-danger">You do not have permission to edit that task</h1>
-            <Link href="/" className='p-4 bg-secondary text-white font-semibold text-lg rounded-md shadow-md shadow-gray-600 transition-colors hover:bg-primary'>Go Home?</Link>
+            <Link href="/" className='p-4 bg-secondary-darkened text-white text-xl font-semibold text-lg rounded-md shadow-md shadow-gray-600 transition-colors hover:bg-primary'>Go Home?</Link>
         </div>
         )
     }
@@ -50,7 +50,7 @@ async function EditTaskDisplay({ params }: TaskPageProps){
 
     return(
         <div className="max-w-4xl mx-auto">
-            <h1 className="text-4xl text-primary">Edit Task:</h1>
+            <h1 className="text-4xl text-primary dark:text-foreground">Edit Task:</h1>
             <EditTaskForm {...taskForClient}/>
         </div>
     )
@@ -59,7 +59,7 @@ async function EditTaskDisplay({ params }: TaskPageProps){
 
 export default async function EditTaskPage({ params }: TaskPageProps){
     return (
-        <Suspense fallback={<div className="max-w-4xl mx-auto"><h1 className="text-4xl text-primary">Loading...</h1></div>}>
+        <Suspense fallback={<div className="max-w-4xl mx-auto"><h1 className="text-4xl text-primary dark:text-foreground">Loading...</h1></div>}>
             <EditTaskDisplay params={params} />
         </Suspense>
     )

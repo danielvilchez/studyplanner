@@ -3,9 +3,9 @@ import mongoose, { Schema} from 'mongoose';
 import { ITask } from '@/lib/typesAndInterfaces';
 
 const TaskSchema = new Schema<ITask>({
-  title: { type: String, required: true, trim: true, maxLength: 80 },
+  title: { type: String, required: true, trim: true, minLength: 5, maxLength: 80 },
   description: { type: String, trim: true, maxLength: 300 },
-  dueDate: { type: Date, default: Date.now },
+  dueDate: { type: Date, default: Date.now},
   status: {
     type: String,
     enum: ['Pending', 'Completed'],
