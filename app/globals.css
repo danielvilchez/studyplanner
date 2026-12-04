@@ -12,7 +12,7 @@
   --operation: #FFC107; /* (Yellow)*/
   --primary-darkened: #3b3170;
   --success-darkened: #1F5C39;
-  --secondary-darkened: #1259A5;
+  --secondary-darkened: #1541b9;
   --danger-darkened: #AF0E0E;
   --accent-darkened: #1B5F53;
   
@@ -43,17 +43,6 @@
     --background: #1c1a25;
     --foreground: #f8ffe5;
     --aside: #131718;
- --primary: #4E4187; /*purple*/
-  --secondary: #2273C9; /*Blue*/
-  --success: #7DDE92; /* (Green).*/ 
-  --accent: #2EBFA5; /* (Teal)*/ 
-  --danger: #EF4444; /* (Red)*/
-  --operation: #FFC107; /* (Yellow)*/
-  --primary-darkened: #3b3170;
-  --success-darkened: #1F5C39;
-  --secondary-darkened: #1259A5;
-  --danger-darkened: #AF0E0E;
-  --accent-darkened: #1B5F53;
   }
 }
 

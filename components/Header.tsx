@@ -99,7 +99,7 @@ export default function Header() {
                 </div>
 
                 <button
-                  className="w-full text-left px-4 py-2 hover:bg-gray-100 text-sm text-red-600 font-medium"
+                  className="w-full text-left px-4 py-2 hover:bg-gray-100 text-sm text-danger-darkened font-medium"
                   onClick={() => signOut({ redirectUrl: '/sign-in' })}
                 >
                   Sign Out
@@ -111,14 +111,14 @@ export default function Header() {
           <div className="flex items-center gap-3">
             <Link
               href="/sign-in"
-              className="text-sm font-medium hover:text-success transition-colors"
+              className="bg-secondary-darkened border-4 border-background dark:border-foreground text-white px-3 py-2 rounded-lg text-sm font-medium hover:bg-secondary transition-colors"
             >
               Sign In
             </Link>
 
             <Link
               href="/sign-up"
-              className="bg-accent text-white px-3 py-2 rounded-lg text-sm font-medium hover:bg-[#269e89] transition-colors"
+              className="bg-accent-darkened border-4 border-background dark:border-foreground text-white px-3 py-2 rounded-lg text-sm font-medium hover:bg-accent transition-colors"
             >
               Sign Up
             </Link>
