@@ -2,7 +2,7 @@
 
 ## Project Description
 
-StudyPlanner is a web application designed to help university students organize their academic tasks, assignments, and deadlines in one place. Students can manage their activities, track their progress, and plan their study time more effectively.
+StudyPlanner is a web application designed to help university students organize their academic responsibilities in one place. It allows students to manage academic tasks and subjects, track their progress, and keep their deadlines organized.
 
 ## Team Members
 
@@ -13,9 +13,11 @@ StudyPlanner is a web application designed to help university students organize 
 ## Main Features
 
 - **Task Management:** Create, view, edit, and delete academic tasks.
+- **Subject Management:** Create, view, edit, and delete academic subjects.
 - **Deadline Tracking:** Set due dates for assignments and projects.
 - **Progress Tracking:** Track tasks as pending or completed.
 - **User Authentication:** Sign up and sign in using Clerk.
+- **Protected User Data:** Users can only access and manage their own tasks and subjects.
 - **Dashboard:** View pending tasks, completed activities, and upcoming deadlines.
 - **Task Details:** View individual task information and manage existing tasks.
 
@@ -88,14 +90,18 @@ Run the following commands from the project directory:
 
 ## Deployment
 
-The application is designed to be deployed using Vercel.
+The application is deployed using Vercel.
 
 1. Import the GitHub repository into Vercel.
 2. Configure the required environment variables in the Vercel project settings.
 3. Connect the production deployment to the `main` branch.
 4. Deploy the application.
 
+**Live Application:** https://studyplanner-sepia-ten.vercel.app
+
 ## API Documentation
+
+The application uses Next.js API routes to communicate with MongoDB. The API endpoints use Clerk authentication to identify the current user and restrict access to user-owned data.
 
 ### Tasks API
 
@@ -106,7 +112,17 @@ Base endpoint: `/api/tasks`
 | GET | Retrieves the authenticated user's tasks from MongoDB. |
 | POST | Creates a new task in MongoDB for the authenticated user. |
 
-The API uses Clerk authentication to identify the current user. Tasks are associated with the authenticated user's ID.
+### Subjects API
+
+Base endpoint: `/api/subjects`
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/subjects` | Retrieves the authenticated user's subjects. |
+| POST | `/api/subjects` | Creates a new subject for the authenticated user. |
+| PUT | `/api/subjects/[id]` | Updates an existing subject owned by the authenticated user. |
+
+Subject deletion is also available through the application's subject management functionality.
 
 ### Task Data
 
@@ -118,14 +134,21 @@ Tasks include the following fields:
 - `status`: Pending or Completed.
 - `userId`: ID of the user who owns the task.
 
+### Subject Data
+
+Subjects include the following fields:
+
+- `name`: Subject name.
+- `description`: Subject description.
+- `userId`: ID of the user who owns the subject.
+
 ## Known Issues and Opportunities
 
-- The production deployment needs to be checked and synchronized with the latest changes in the `main` branch.
-- The home page and user experience can be further improved.
-- Additional testing of authentication, task management, and responsive layouts is recommended.
+- The home page and overall user experience can be further improved.
+- Additional automated testing of authentication, task management, subject management, and responsive layouts is recommended.
 
 ## Product Demo
 
-StudyPlanner helps university students organize their academic responsibilities by providing a centralized place to manage assignments, descriptions, and deadlines. Its intended users are students who need a simple way to keep track of their workload and monitor their academic progress.
+StudyPlanner helps university students organize their academic responsibilities by providing a centralized place to manage tasks, subjects, and deadlines. Its intended users are students who need a simple way to keep track of their workload and monitor their academic progress.
 
-Users can sign in, access their dashboard, create tasks, view their task list, and manage individual tasks. The dashboard provides an overview of pending and completed tasks, as well as upcoming deadlines. This helps students stay organized and understand what they need to work on next.
+Users can sign up or sign in, access their dashboard, create and manage tasks, and organize their academic subjects. The dashboard provides an overview of pending and completed tasks, as well as upcoming deadlines. This helps students stay organized and understand what they need to work on next.
