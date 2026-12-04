@@ -7,7 +7,7 @@ interface Task {
 
 export default function DeadlineDisplay({ tasks }: { tasks: Task[] }) {
   if (tasks.length === 0) {
-    return <p className="text-gray-800 dark:text-gray-200">You have no upcoming deadlines. Great job!</p>;
+    return <p className="text-gray-900 dark:text-gray-100">You have no upcoming deadlines. Great job!</p>;
   }
 
   return (
