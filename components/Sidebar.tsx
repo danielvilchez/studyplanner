@@ -9,6 +9,7 @@ export default function Sidebar() {
   const links = [
     { name: 'Dashboard', href: '/' },
     { name: 'My Tasks', href: '/tasks' },
+    { name: 'My Subjects', href: '/subjects' }
   ];
 
   return (
@@ -23,7 +24,7 @@ export default function Sidebar() {
               className={`px-4 py-3 rounded-lg transition-colors font-medium ${
                 isActive
                   ? 'bg-primary text-white'
-                  : 'text-gray-800 dark:text-gray-300 hover:bg-background hover:text-secondary'
+                  : 'text-gray-800 dark:text-gray-300 hover:bg-background hover:text-secondary-darkened dark:hover:text-foreground'
               }`}
             >
               {link.name}

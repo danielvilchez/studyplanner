@@ -8,7 +8,7 @@ export default function SubjectsPage() {
     return (
         <div className="max-w-4xl mx-auto py-8">
             <div className="flex justify-between items-center mb-8">
-                <h1 className="font-bold text-3xl text-primary">
+                <h1 className="font-bold text-3xl text-primary dark:text-foreground">
                     My Subjects
                 </h1>
 

@@ -37,7 +37,7 @@ export default function SubjectCard({ subject }: SubjectCardProps) {
                 <button
                     type="button"
                     onClick={() => setDeleteModalOpen(true)}
-                    className="bg-danger hover:bg-danger/80 text-white font-bold py-2 px-4 rounded-lg"
+                    className="bg-danger-darkened hover:bg-danger text-white font-bold py-2 px-4 rounded-lg"
                 >
                     Delete Subject
                 </button>
@@ -54,7 +54,7 @@ export default function SubjectCard({ subject }: SubjectCardProps) {
                 open={deleteModalOpen}
                 onClose={() => setDeleteModalOpen(false)}
             >
-                <h2 className="text-xl font-semibold">
+                <h2 className="text-xl font-semibold dark:text-primary">
                     Are you sure you want to delete this subject?
                 </h2>
 
@@ -64,7 +64,7 @@ export default function SubjectCard({ subject }: SubjectCardProps) {
                 >
                     <button
                         type="submit"
-                        className="bg-danger hover:bg-danger-darkened rounded-md p-4"
+                        className="bg-danger-darkened hover:bg-danger rounded-md p-4"
                     >
                         Yes
                     </button>
@@ -72,7 +72,7 @@ export default function SubjectCard({ subject }: SubjectCardProps) {
                     <button
                         type="button"
                         onClick={() => setDeleteModalOpen(false)}
-                        className="bg-secondary hover:bg-secondary-darkened rounded-md p-4"
+                        className="bg-secondary-darkened hover:bg-secondary rounded-md p-4"
                     >
                         No
                     </button>

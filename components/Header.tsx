@@ -16,6 +16,7 @@ export default function Header() {
   const links = [
     { name: 'Dashboard', href: '/' },
     { name: 'My Tasks', href: '/tasks' },
+    { name: 'My Subjects', href: '/subjects' }
   ];
 
   const userName = user?.fullName || 'Student';
@@ -57,7 +58,7 @@ export default function Header() {
                   className={`px-4 py-3 font-medium transition-colors ${
                     isActive
                       ? 'bg-primary text-white' 
-                      : 'text-gray-800 hover:bg-background hover:text-[#3083DC]' 
+                      : 'text-gray-800 hover:bg-background hover:text-secondary-darkened dark:hover:text-foreground' 
                   }`}
                 >
                   {link.name}

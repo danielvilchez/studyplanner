@@ -5,7 +5,7 @@ import { getAllSubjects } from '@/models/Subject';
 import Link from 'next/link';
 
 export function SubjectListPlaceholder() {
-    return <p className="text-gray-500">Loading subjects...</p>;
+    return <p className="text-gray-800 dark:text-gray-200">Loading subjects...</p>;
 }
 
 export default async function SubjectList() {
@@ -23,7 +23,7 @@ export default async function SubjectList() {
 
     if (subjects.length === 0) {
         return (
-            <p className="text-gray-500">
+            <p className="text-gray-800 dark:text-gray-200">
                 You have not created any subjects yet.
             </p>
         );
