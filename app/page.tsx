@@ -16,7 +16,7 @@ async function DashboardContent() {
   if (!userId) {
     return(
       <div className="space-y-8">
-        <h1 className='font-bold text-xl text-primary mb-4 border-b pb-2'>Sign in to view your dashboard</h1>
+        <h1 className='font-bold text-xl text-primary dark:text-foreground mb-4 border-b pb-2'>Sign in to view your dashboard</h1>
       </div>
     )
   }
