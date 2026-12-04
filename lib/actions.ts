@@ -5,10 +5,21 @@ import Task, { getTaskById } from '@/models/Task';
 import { notFound, redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { auth } from "@clerk/nextjs/server";
+import mongoose from "mongoose";
 
+export type TaskState = {
+    errors?: {
+        id?: string; 
+        title?: string;
+        description?: string;
+        dueDate?: string;
+        status?: string;
+        userId?: string;
+    };
+    message?: string | null;
+  };
 
-
-export async function editTask(formData: FormData){
+export async function editTask(previousState: TaskState, formData: FormData): Promise<TaskState>{
     
     const taskId = formData.get("id");
     const { userId } = await auth();
@@ -17,13 +28,16 @@ export async function editTask(formData: FormData){
         
         
         if (!userId) {
-            throw new Error("No user ID for authentication");
+            return {message: 'No user ID for authentication.'};
+            
+            
         }
 
         
 
         if(!taskId){
-            throw new Error("Missing or Invalid id");
+            return {message: 'Missing or Invalid id'};
+            
         }
         
         const task = await getTaskById(taskId.toString());
@@ -33,7 +47,7 @@ export async function editTask(formData: FormData){
         }
 
         if(task.userId != userId){
-            throw new Error("You are not Authorized to delete that task");
+            return {message: 'You are not Authorized to delete that task.'};
         }
 
         const editedTask = new Task ({
@@ -56,8 +70,19 @@ export async function editTask(formData: FormData){
 
     } catch(error){
         console.error(error);
-        throw new Error(`Failed to edit task ${error}`);
+        if (error instanceof mongoose.Error.ValidationError) {
+        const errors = Object.fromEntries(
+            Object.entries(error.errors).map(([field, issue]) => [
+            field,
+            `${issue.message}`,
+            ])
+      );
+
+      return {errors: errors, message: "Failed to Update Task" };
     }
+
+    throw error;
+  }
 
     revalidatePath("/tasks");
     redirect(`/tasks/${taskId}`);

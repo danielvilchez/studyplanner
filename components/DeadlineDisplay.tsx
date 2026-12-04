@@ -7,13 +7,13 @@ interface Task {
 
 export default function DeadlineDisplay({ tasks }: { tasks: Task[] }) {
   if (tasks.length === 0) {
-    return <p className="text-gray-800">You have no upcoming deadlines. Great job!</p>;
+    return <p className="text-gray-800 dark:text-gray-200">You have no upcoming deadlines. Great job!</p>;
   }
 
   return (
     <ul className="space-y-4">
       {tasks.map(task => (
-        <li key={task._id} className="flex justify-between items-center bg-[#F8FFE5] p-4 rounded-lg border border-gray-100">
+        <li key={task._id} className="flex justify-between items-center bg-background dark:bg-foreground p-4 rounded-lg border border-gray-100">
           <div>
             <h4 className="font-bold text-gray-900">{task.title}</h4>
             <p className="text-sm text-gray-800">{task.description}</p>
