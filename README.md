@@ -112,6 +112,8 @@ Base endpoint: `/api/tasks`
 | GET | Retrieves the authenticated user's tasks from MongoDB. |
 | POST | Creates a new task in MongoDB for the authenticated user. |
 
+Task Editing and Deletion are preformed by Next.js server actions - `editTask` and `deleteTask` in `/lib/actions.ts`.
+
 ### Subjects API
 
 Base endpoint: `/api/subjects`
